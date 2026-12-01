@@ -94,7 +94,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
   });
 
-  s.addNotes("About 30 seconds. Estefan Ramos opens. Say both names. Estefan presents the Fedora side. Pedro Gonzales presents the Ubuntu side.");
+  s.addNotes("Estefan Ramos. About 40 seconds.\n\nSay: I'm Estefan Ramos, and this is Pedro Gonzales. We built one screen that shows whether a Linux computer is healthy. A Linux computer here just means a server, a machine that stays on and does a job. Think of a car dashboard. You should see the speed, the fuel, and the warning lights in one place, instead of opening the hood for each thing. Fedora and Ubuntu are two brands of that kind of computer. I will show Fedora. Pedro will show Ubuntu.");
 }
 
 // Slide 2 — Goals and design
@@ -157,7 +157,7 @@ function addCard(slide, x, y, w, h) {
     });
   });
 
-  s.addNotes("Estefan Ramos. About 90 seconds. The problem is too many commands for one status check. Point at system info, CPU, memory, and disk as your sections. Pedro covers processes, network, services, logins, and logs on later slides.");
+  s.addNotes("Estefan Ramos. About 90 seconds.\n\nSay: Normally you check a computer with a pile of separate commands. One tells you how long it has been on. Another tells you if the memory is full. Another tells you if the disk is full. It is easy to miss one. Our script runs those checks and prints them together.\n\nPoint at the eight boxes. Say: These are the eight sections. I own the ones that describe the machine itself. That is its name, how busy the processor is, how much memory is free, and how full the disks are. The processor is the part that does the work. Memory is the short-term workspace. Disk is the long-term storage. Pedro covers what the machine is doing right now: the programs using it, the network connection, the background services, who is logged in, and the recent error notes.");
 }
 
 // Slide 3 — Fedora
@@ -214,7 +214,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 15, color: C.ink, margin: 0,
   });
 
-  s.addNotes("Estefan Ramos. About 2 minutes, including the live switch. Show the Fedora OS line, the CPU bar, and sshd, crond, and firewalld. Those three unit names are your side of the service check. If the projector cannot show the VM, use the Fedora screenshot.");
+  s.addNotes("Estefan Ramos. About 2 minutes, including the switch to the virtual machine.\n\nSay: This practice computer is called a virtual machine. It is a Fedora computer running inside this one. I start the script. The first detail line names the operating system, and it should say Fedora.\n\nPoint at the processor bar. Say: This bar is like a fuel gauge for how busy the processor is. Green means there is plenty of room. Yellow means it is getting busy. Red means it is too busy. We measure it ourselves, twice, a quarter of a second apart. We do not need an extra program for that.\n\nPoint at Services. Say: These three are background helpers that should be running. sshd lets an administrator connect remotely. crond runs scheduled tasks, like an alarm clock. firewalld is the firewall. Green means it is running. Red means it failed. Yellow means it is switched off, or it is not installed.\n\nLeave the live refresh running if you can. Say: The screen redraws every five seconds, like a scoreboard. If the projector cannot show the virtual machine, use the Fedora screenshot.");
 }
 
 // Slide 4 — Ubuntu
@@ -269,7 +269,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About 2 minutes. Run the same commands on Ubuntu Server. Point at ssh.service, cron.service, and the firewall row. Those names are your side of show_services. CPU, disk, and journalctl stay the same as Fedora. Mention inactive versus failed if ufw is installed but stopped.");
+  s.addNotes("Pedro Gonzales. About 2 minutes.\n\nSay: This is the same script on a second computer. Ubuntu Server is another brand of Linux. The processor, the disks, and the error list work the same way as on Fedora. What changes is the name of three background helpers.\n\nPoint at the table. Say: On Fedora, remote login is called sshd, the scheduler is called crond, and the firewall is called firewalld. On Ubuntu those same jobs are called ssh, cron, and ufw. The script asks for the names that belong to the computer it is running on.\n\nSay: Yellow is not always an emergency. It can mean the helper is installed but turned off. The rest of the page still prints. If the firewall helper is missing completely, the script shows the system diary instead, so you still see one real status.");
 }
 
 // Slide 5 — Code
@@ -336,7 +336,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 13, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About 90 seconds. Left snippet: you try Ubuntu names first on Ubuntu, and Fedora names first on Fedora. Right snippet: your watch loop. Do not read the code line by line. Estefan can add one sentence on the CPU sample if asked.");
+  s.addNotes("Pedro Gonzales. About 90 seconds.\n\nSay: You do not need to read this code line by line. The left box is a decision. The script checks which brand of Linux it is on, then asks for that brand's helper names first. If a name does not exist, it tries the other brand.\n\nPoint at the right box. Say: This is the live refresh. Every five seconds it clears the screen and draws the report again. Ctrl+C stops it. We kept that refresh inside our own script so a saved copy of the report is still written. The separate watch command would have started a second copy and skipped that save.\n\nIf someone asks how the processor percentage is calculated, Estefan answers: we read the processor twice, a quarter of a second apart, and compare the two readings.");
 }
 
 // Slide 6 — Challenges
@@ -384,7 +384,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 16, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About 90 seconds. The service-name card is yours. Estefan can answer the CPU card if someone asks, because that sample is his. Then read the two ownership lines. Estefan: Fedora system, CPU, memory, disk, and sshd, crond, firewalld, slides 2 and 3. You: Ubuntu services, processes, network, logins, logs, watch, and --log, slides 4, 5, and 6.");
+  s.addNotes("Pedro Gonzales. About 90 seconds.\n\nPoint at the first card. Say: The same job has a different name on each Linux, so the script tries both names.\n\nPoint at the middle card. Say: There was no simple command we could rely on for how busy the processor is. Estefan reads the processor's own counters instead. He can explain that if you want the detail.\n\nPoint at the third card. Say: If one tool is missing, that section says unavailable and everything else still shows. One missing piece should not blank the whole report. The settings file is only a list of numbers. The script reads it. It does not run it.\n\nThen read the two lines at the bottom in plain words. Estefan owns the machine itself on Fedora: its name, processor, memory, disks, and the Fedora helper names. That is slides 2 and 3. I own what the machine is doing: the programs, the network, who is logged in, the error notes, the Ubuntu helper names, and the five-second refresh. That is slides 4, 5, and this slide.");
 }
 
 // Slide 7 — Close
@@ -434,7 +434,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
 
-  s.addNotes("About 30 seconds, then stop. Leave 2 to 3 minutes for questions. If a question is about services, logins, or the watch loop, the person who presented that part should answer. The repo is https://github.com/Omni-Ope/bash-dashboard. Screenshots still need to be taken on the Fedora VM and the Ubuntu Server VM.");
+  s.addNotes("Estefan or Pedro. About 30 seconds, then stop talking.\n\nSay: That is the project. Eight checks, two kinds of Linux, and the report keeps going even when one command is missing. The green items are the main features. The link on this slide is where the work lives.\n\nLeave 2 to 3 minutes for questions. Estefan answers questions about the processor, memory, and disks. Pedro answers questions about the background helpers, the network, who is logged in, the error notes, and the five-second refresh. The repo is https://github.com/Omni-Ope/bash-dashboard. The Fedora and Ubuntu screenshots still have to be taken on those virtual machines.");
 }
 
 pres.writeFile({ fileName: "C:/Users/eramo/Documents/bash-dashboard/Bash-Dashboard-Presentation.pptx" })
