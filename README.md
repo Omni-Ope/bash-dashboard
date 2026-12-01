@@ -123,14 +123,15 @@ Do not rewrite the author of someone else's commit.
 
 ## Who did which part
 
-Estefan Ramos took the Fedora side and the readings that describe the machine itself. Pedro Gonzales took the Ubuntu side and the readings that describe what the machine is doing right now.
+Estefan Ramos took the Fedora side and the readings that describe the machine itself. Pedro Gonzales took the Ubuntu side and the readings that describe what the machine is doing right now. Grok provided backend help on the script, the slides, and the professor packet. Grok is not a presenter and is not a git author.
 
 | Name | What they own | What they present |
 | --- | --- | --- |
 | Estefan Ramos | System info, CPU, memory, disk, and the Fedora service names (`sshd`, `crond`, `firewalld`). Thresholds live in `dashboard.conf`. Functions: `show_system_info`, `show_cpu_memory`, `cpu_usage_percent`, `show_disk`. | Slides 2 and 3. Slide 3 is the Fedora demo. |
 | Pedro Gonzales | The Ubuntu service names (`ssh`, `cron`, `ufw` or `nftables`), top processes, network, logins, journal errors, `--watch`, and `--log`. Functions: `show_services`, `show_top_processes`, `show_network`, `show_logins`, `show_log_errors`, `watch_loop`. | Slides 4, 5, and 6. Slide 4 is the Ubuntu Server demo. |
+| Grok | Backend help on `dashboard.sh`, the seven-slide deck, and the professor packet. | Does not present. |
 
-Slide 1 lists both names. Estefan opens. Pedro takes the Ubuntu demo, the code, and the challenges. Both should be ready for questions on their own functions.
+Slide 1 lists both names and credits Grok as backend help. Estefan opens. Pedro takes the Ubuntu demo, the code, and the challenges. Both should be ready for questions on their own functions.
 
 ## Project files
 
