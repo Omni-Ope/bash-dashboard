@@ -99,7 +99,7 @@ function addCard(slide, x, y, w, h) {
     fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Estefan Ramos. About 80 seconds.\n\nSay: I'm Estefan Ramos, and this is Pedro Gonzales. The objective of this project is simple. A person should be able to look at one screen and know whether a computer is healthy. Healthy means it is on, it is not overloaded, it still has room to store files, the important background programs are running, and nothing serious has just failed.\n\nThe computer is a Linux server. A server is a machine that stays on and does a job, such as sharing files or accepting a remote connection. Fedora and Ubuntu are two brands of that kind of computer. The class asked us to make the same checkup work on both, so nobody has to memorize a different set of commands for each brand.\n\nThink of a car dashboard. Speed, fuel, and warning lights are in one place. You should not have to open the hood to answer whether the car is okay. Our script is that dashboard for the server.\n\nPoint at the backend line. Say: Grok helped us on the backend. That means the script, these slides, and the packet. Grok is not presenting, and Grok is not a third member of the group.\n\nI will show Fedora. I own the parts that describe the machine itself. Pedro will show Ubuntu. He owns the parts that describe what the machine is doing right now. The talk is about eight to ten minutes, and then we will take questions.");
+  s.addNotes("Estefan Ramos. About 60 seconds. Read the Say lines. If Pedro is not presenting, say you will cover his Ubuntu slides as well, then read his notes on slides 4, 5, and 6.\n\nSay: I'm Estefan Ramos, and this is Pedro Gonzales. The objective is simple. A person should be able to look at one screen and know whether a computer is healthy. Healthy means it is on, it is not overloaded, it still has room to store files, the important background programs are running, and nothing serious has just failed.\n\nThe computer is a Linux server. A server is a machine that stays on and does a job, such as sharing files or accepting a remote connection. Fedora and Ubuntu are two brands of that kind of computer. The class asked us to make the same checkup work on both.\n\nThink of a car dashboard. Speed, fuel, and warning lights are in one place. You should not have to open the hood to know the car is okay. This script is that dashboard for the server.\n\nPoint at the backend line. Say: Grok helped on the backend. That is the script, these slides, and the packet. Grok is not presenting, and Grok is not a third member of the group.\n\nSay: I will show Fedora. I own the parts that describe the machine itself. Pedro will show Ubuntu. He owns the parts that describe what the machine is doing right now. The talk is about eight to ten minutes, and then we will take questions.");
 }
 
 // Slide 2 — Goals and design
@@ -180,7 +180,7 @@ function addCard(slide, x, y, w, h) {
   addCard(s, 0.5, 1.28, 6.0, 4.05);
   addCard(s, 6.83, 1.28, 6.0, 4.05);
 
-  s.addText("Run this on the Fedora VM", {
+  s.addText("On the Fedora virtual machine", {
     x: 0.78, y: 1.5, w: 5.45, h: 0.34,
     fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
@@ -188,12 +188,12 @@ function addCard(slide, x, y, w, h) {
     x: 0.78, y: 2.0, w: 5.45, h: 1.25,
     fontFace: MONO, fontSize: 15, color: C.ok, margin: 0,
   });
-  s.addText("The first detail line is the OS name from /etc/os-release. On this VM it should say Fedora. Leave --watch running so the class can see it refresh.", {
-    x: 0.78, y: 3.45, w: 5.45, h: 1.85,
+  s.addText("The operating-system line should say Fedora Linux. Watch mode redraws that report every 5 seconds. Press Ctrl+C to stop.", {
+    x: 0.78, y: 3.4, w: 5.45, h: 1.5,
     fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
   });
 
-  s.addText("Point at two rows", {
+  s.addText("What to read on the report", {
     x: 7.11, y: 1.5, w: 5.45, h: 0.34,
     fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
@@ -201,25 +201,25 @@ function addCard(slide, x, y, w, h) {
     x: 7.11, y: 2.05, w: 5.45, h: 0.3,
     fontFace: FONT, fontSize: 16, color: C.ok, margin: 0,
   });
-  s.addText("The bar is a quarter-second sample of /proc/stat. The script does not need mpstat or sysstat.", {
-    x: 7.11, y: 2.38, w: 5.45, h: 0.78,
+  s.addText("Two samples of /proc/stat, a quarter of a second apart. No extra package. Green, yellow, and red come from dashboard.conf.", {
+    x: 7.11, y: 2.4, w: 5.45, h: 0.95,
     fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
   });
   s.addText("Services", {
-    x: 7.11, y: 3.35, w: 5.45, h: 0.3,
+    x: 7.11, y: 3.45, w: 5.45, h: 0.3,
     fontFace: FONT, fontSize: 16, color: C.ok, margin: 0,
   });
-  s.addText("Expect sshd, crond, and firewalld. Green means active. Red means the unit failed. Yellow means inactive or not installed.", {
-    x: 7.11, y: 3.7, w: 5.45, h: 1.15,
+  s.addText("Fedora names are sshd, crond, and firewalld. Green is running. Red means that helper failed. Yellow means stopped or not installed.", {
+    x: 7.11, y: 3.8, w: 5.45, h: 1.15,
     fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
   });
 
-  s.addText("Switch to the Fedora VM for the live view. The submission screenshot has to be from that VM.", {
-    x: 0.5, y: 5.55, w: 12.3, h: 1.2,
-    fontFace: FONT, fontSize: 15, color: C.ink, margin: 0,
+  s.addText("A bar at 100% on the installer disc is not the hard drive. On this Fedora machine the hard drive is about 10% and marked OK.", {
+    x: 0.5, y: 5.58, w: 12.3, h: 1.15,
+    fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
 
-  s.addNotes("Estefan Ramos. About two minutes, including the switch to the virtual machine.\n\nSay: The objective of this slide is to show the report on a real Fedora computer, not only to describe it. This practice computer is a virtual machine. It is a Fedora computer running inside this one, the same kind of machine the class uses.\n\nSwitch to the Fedora virtual machine and run ./dashboard.sh. If you have time, start ./dashboard.sh --watch so the class sees the screen refresh.\n\nSay: Read the top the way you would read a chart. The first detail line is the operating system, and it should say Fedora. Under that is the computer's name, how long it has been running, and the date. If the name looks wrong, you may be looking at the wrong machine.\n\nPoint at the processor bar. Say: This bar is a gauge. A short bar means the processor is mostly waiting. A long bar means it is busy. Green means comfortable. Yellow means pay attention. Red means overloaded. We take two readings a quarter of a second apart and compare them. We do not install an extra program to do that. Memory is shown the same way: total, used, and free, plus swap. Swap is extra workspace on the disk, used when memory runs out. Disk shows each storage area and how full it is. A disk that is almost full can make a computer fail even when the processor looks fine.\n\nPoint at Services. Say: On Fedora I look for three helpers. sshd is remote login. crond is the alarm clock that runs tasks on a schedule. firewalld is the firewall. Green means running. Red means it failed and someone should look. Yellow means it is switched off, or it is not installed. Yellow is a warning, not automatically an emergency.\n\nLeave the refresh running if you can. Say: The screen redraws every five seconds, like a scoreboard. If the projector cannot show the virtual machine, use the Fedora screenshot. That picture has to come from the Fedora virtual machine. A picture from Windows does not count.");
+  s.addNotes("Estefan Ramos. About two minutes, including the switch to the virtual machine.\n\nSay: This slide is the same report on a real Fedora computer. The practice machine is a virtual machine, a Fedora computer running inside this one.\n\nSwitch to the Fedora virtual machine. Run ./dashboard.sh. If you have time, run ./dashboard.sh --watch and leave it up.\n\nSay: Read the top like a chart. The operating-system line should say Fedora Linux. Under that is the computer's name, how long it has been on, and the date. If the name looks wrong, this is the wrong machine.\n\nPoint at the processor bar. Say: This bar is a gauge. Short means the processor is mostly waiting. Long means it is busy. Green is comfortable. Yellow means look closer. Red means overloaded. We take two readings a quarter of a second apart. We do not install another program to do that.\n\nPoint at memory. Say: Memory is short-term workspace: total, used, and free, plus swap. Swap is extra workspace on the disk, used when memory runs out.\n\nPoint at disk. Say: Each storage area shows how full it is. A disk that is almost full can stop a computer even when the processor looks fine. If you see a red 100 percent bar, check the name. On this machine that bar is the installer disc, not the hard drive. The hard drive is about 10 percent and marked OK.\n\nPoint at Services. Say: On Fedora I look for three helpers. sshd is remote login. crond is the alarm clock for scheduled tasks. firewalld is the firewall. Green means running. Red means it failed. Yellow means it is off, or it is not installed.\n\nIf the projector cannot show the virtual machine, use the Fedora screenshot. Do not say that the screenshot still needs to be taken. It is already in the packet.\n\nIf asked: the thresholds are CPU 70 and 90, memory 75 and 90, swap 40 and 75, disk 80 and 90. Those numbers live in dashboard.conf.");
 }
 
 // Slide 4 — Ubuntu
@@ -269,12 +269,12 @@ function addCard(slide, x, y, w, h) {
     valign: "middle",
   });
 
-  s.addText("Inactive is yellow: the unit is installed and stopped. Not installed is also yellow, and the other sections still print. If the firewall unit is missing, the script adds systemd-journald so a real service state is still on screen.", {
-    x: 0.5, y: 5.35, w: 12.33, h: 1.5,
-    fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
+  s.addText("Green is running. Red means failed. Yellow means stopped or not installed, and the rest of the report still prints. This server is named linuxrocks. The operating-system line says Ubuntu 26.10, and there is no desktop.", {
+    x: 0.5, y: 5.4, w: 12.33, h: 1.35,
+    fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About two minutes.\n\nSay: The objective here is to prove that the same script still tells the truth on a second brand of Linux. Ubuntu Server is the other class computer. We did not write a second program. One script notices where it is running and adjusts.\n\nPoint at the table. Say: Some rows stay the same because they describe the machine or its records. The processor percentage, the disk space, and the error list use the same method on both computers. The rows that change are the background helpers, because the two brands give those jobs different names.\n\nRemote login is sshd on Fedora and ssh on Ubuntu. The scheduler, which is the alarm clock for repeated tasks, is crond on Fedora and cron on Ubuntu. The firewall is firewalld on Fedora. On Ubuntu it is ufw, and sometimes nftables. The script tries the local name first, then the other name, and it prints whichever one is actually installed.\n\nSay: Read the colors the same way as on Fedora. Green is running. Red means failed. Yellow can mean the helper is installed but turned off. A firewall that is installed and not switched on is yellow, and the other sections still print. If no firewall helper exists at all, the script shows the system diary instead, so that part of the report still has one real status instead of three blanks.\n\nIf you can, run the script on the Ubuntu virtual machine the same way Estefan did. The first detail line should say Ubuntu.");
+  s.addNotes("Pedro Gonzales. About two minutes. If Pedro is not here, Estefan reads this.\n\nSay: This is the same script on the other class computer, Ubuntu Server. We did not write a second program. The script notices which computer it is on and asks for the local names.\n\nPoint at the table. Say: Three rows stay the same. The processor percentage, the disk space, and the error list use the same method on both computers. Three rows change, because the brands give those jobs different names.\n\nRemote login is sshd on Fedora and ssh on Ubuntu. The scheduler, the alarm clock for repeated tasks, is crond on Fedora and cron on Ubuntu. The firewall is firewalld on Fedora. On Ubuntu it is ufw, and sometimes nftables. The script tries the local name first, then the other name, and it prints the one that is installed.\n\nSay: Green is running. Red means failed. Yellow means the helper is installed but turned off, or it is not installed. The other sections still print either way.\n\nSwitch to the Ubuntu Server virtual machine if you can, and run ./dashboard.sh.\n\nSay: The operating-system line says Ubuntu 26.10. This release uses that name for the server. It does not print the word Server. You know it is the server because the hostname is linuxrocks, the screen is text only, and there is no desktop.\n\nPoint at disk if a red 100 percent bar is visible. Say: That bar is a small snap disk, not the hard drive. The hard drive, the root disk, is about 33 percent and marked OK.\n\nPoint at logins if the last command is missing. Say: The command that lists the last three logins is not installed on this server. That section says unavailable, and the report continues. That is the rule we built for a missing command.\n\nIf asked why a missing firewall still shows a status: the script then checks systemd-journald, the system diary, so that part of the page is not three blank lines.");
 }
 
 // Slide 5 — Code
@@ -313,9 +313,9 @@ function addCard(slide, x, y, w, h) {
       fontFace: MONO, fontSize: 11, color: C.ok, margin: 0,
     }
   );
-  s.addText("os_id reads /etc/os-release. The first name that systemctl can load is the one that gets printed. A missing unit is counted, and the run continues.", {
-    x: 0.72, y: 5.25, w: 5.65, h: 1.3,
-    fontFace: FONT, fontSize: 13, color: C.muted, margin: 0,
+  s.addText("Shortened from show_services. os_id reads /etc/os-release. The first name systemctl can load is the one that prints. A missing name is counted, and the run continues.", {
+    x: 0.72, y: 5.2, w: 5.65, h: 1.3,
+    fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
   });
 
   s.addText("Redraw every 5 seconds", {
@@ -336,12 +336,12 @@ function addCard(slide, x, y, w, h) {
       fontFace: MONO, fontSize: 14, color: C.ok, margin: 0,
     }
   );
-  s.addText("watch_loop clears, draws, then waits. If clear is missing, it sends an ANSI clear. Ctrl+C stops the loop. Calling watch with --watch would start another copy, so the loop stays inside the script and --log still appends.", {
-    x: 7.05, y: 4.65, w: 5.55, h: 1.85,
-    fontFace: FONT, fontSize: 13, color: C.muted, margin: 0,
+  s.addText("Shortened from watch_loop. It clears, draws, then waits 5 seconds. If clear is missing, it sends an ANSI clear. Ctrl+C stops it. The loop stays inside the script so --log still saves each pass.", {
+    x: 7.05, y: 4.6, w: 5.55, h: 1.85,
+    fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About 90 seconds.\n\nSay: The objective of this slide is to show two decisions, not to teach the whole program. You do not need to read the code line by line.\n\nPoint at the left box. Say: This is how the script picks the helper names. It reads a small file the operating system already has. That file says whether the computer is Ubuntu or Fedora. On Ubuntu it asks for ssh, cron, and ufw first. On Fedora it asks for sshd, crond, and firewalld first. The first name that exists is the one that gets printed. A missing name is counted, and the report continues. That is how one script meets the objective on both brands.\n\nPoint at the right box. Say: This is the live refresh. Every five seconds the script clears the screen and draws the report again, so you can leave it up like a scoreboard. Ctrl+C stops it. We built that loop ourselves. There is a separate program called watch that can repeat a command, but using it here would have started a second copy of our script and skipped the saved copy of the report. Keeping the loop inside the script means each snapshot can still be saved.\n\nIf someone asks how the processor percentage is calculated, Estefan answers. We read the processor's own counters twice, a quarter of a second apart. The difference is the percent busy. Time spent waiting on the disk counts as idle, so a machine that is only waiting on storage is not called busy.");
+  s.addNotes("Pedro Gonzales. About 90 seconds. If Pedro is not here, Estefan reads this.\n\nSay: These are two decisions, not the whole program. You do not need to read the code line by line. Both boxes are shortened from the script.\n\nPoint at the left box. Say: This is how the script picks the helper names. It reads a small file the operating system already has. That file says Ubuntu or Fedora. On Ubuntu it asks for ssh, cron, and ufw first. On Fedora it asks for sshd, crond, and firewalld first. The first name that exists is the one that prints. A missing name is counted, and the report continues. That is how one script works on both brands.\n\nPoint at the right box. Say: This is the live refresh. Every five seconds the script clears the screen and draws the report again. Ctrl+C stops it. We built that loop ourselves. There is a separate program called watch that can repeat a command. Using it here would have started a second copy of our script and skipped the saved copy. Keeping the loop inside the script means each pass can still be saved with --log.\n\nIf asked how the processor percentage is calculated, Estefan answers. Say: We read the processor's own counters twice, a quarter of a second apart. The difference is the percent busy. Time spent waiting on the disk counts as idle, so a machine that is only waiting on storage is not called busy.");
 }
 
 // Slide 6 — Challenges
@@ -351,45 +351,54 @@ function addCard(slide, x, y, w, h) {
   addHeader(s, "CHALLENGES");
   addFooter(s, "06  /  07");
 
-  s.addText("Challenges and the split", {
+  s.addText("Challenges and what we learned", {
     x: 0.5, y: 0.64, w: 12.3, h: 0.42,
     fontFace: FONT, fontSize: 32, color: C.ink, margin: 0,
   });
 
   const cards = [
-    [C.ok, "Service names differ", "Fedora uses sshd, crond, and firewalld. Ubuntu Server uses ssh, cron, and ufw. The script tries the native name first, then the other name."],
-    [C.warn, "CPU percent, no extra package", "Two reads of /proc/stat, 0.25 seconds apart. Idle includes iowait. The bar uses the thresholds in dashboard.conf."],
-    [C.crit, "A missing tool must not stop the page", "have_cmd checks first. That section prints [unavailable] and the rest still render. The config file is parsed as data. It is not sourced."],
+    [C.ok, "Service names differ", "Fedora uses sshd, crond, and firewalld. Ubuntu uses ssh, cron, and ufw. The script tries the local name first."],
+    [C.warn, "CPU percent, no extra package", "Two reads of /proc/stat, a quarter of a second apart. Waiting on disk counts as idle. The bar uses dashboard.conf."],
+    [C.crit, "A missing tool must not stop the page", "That section prints [unavailable]. The rest of the report still prints. The settings file is read as data. It is not run as a program."],
   ];
   cards.forEach((card, i) => {
     const x = 0.5 + i * 4.2;
-    addCard(s, x, 1.18, 3.95, 3.05);
+    addCard(s, x, 1.18, 3.95, 2.55);
     s.addShape(pres.shapes.RECTANGLE, {
-      x, y: 1.18, w: 0.08, h: 3.05,
+      x, y: 1.18, w: 0.08, h: 2.55,
       fill: { color: card[0] },
       line: { color: card[0], width: 0 },
     });
     s.addText(card[1], {
-      x: x + 0.26, y: 1.34, w: 3.5, h: 0.72,
-      fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
+      x: x + 0.26, y: 1.3, w: 3.5, h: 0.62,
+      fontFace: FONT, fontSize: 15, color: C.ink, margin: 0,
     });
     s.addText(card[2], {
-      x: x + 0.26, y: 2.12, w: 3.5, h: 1.9,
+      x: x + 0.26, y: 1.96, w: 3.5, h: 1.6,
       fontFace: FONT, fontSize: 13, color: C.muted, margin: 0,
     });
   });
 
-  addCard(s, 0.5, 4.48, 12.33, 2.28);
-  s.addText("Who owns which part", {
-    x: 0.74, y: 4.62, w: 11.9, h: 0.32,
-    fontFace: FONT, fontSize: 14, color: C.ink, margin: 0,
+  addCard(s, 0.5, 3.98, 6.0, 2.78);
+  addCard(s, 6.83, 3.98, 6.0, 2.78);
+  s.addText("Who presents", {
+    x: 0.74, y: 4.12, w: 5.5, h: 0.3,
+    fontFace: FONT, fontSize: 15, color: C.ink, margin: 0,
   });
-  s.addText("Estefan Ramos  —  Fedora: system, CPU, memory, disk, sshd, crond, firewalld  —  slides 2 and 3\nPedro Gonzales  —  Ubuntu: services, processes, network, logins, logs, watch, log  —  slides 4, 5, and 6\nGrok  —  backend help on the script, the slides, and the packet  —  not a presenter", {
-    x: 0.74, y: 4.98, w: 11.9, h: 1.55,
-    fontFace: FONT, fontSize: 15, color: C.muted, margin: 0,
+  s.addText("Estefan Ramos — Fedora, system, CPU, memory, disk — slides 2 and 3\nPedro Gonzales — Ubuntu, services, processes, network, logins, logs — slides 4, 5, and 6\nGrok — backend help on the script, the slides, and the packet. Not a presenter.", {
+    x: 0.74, y: 4.48, w: 5.5, h: 2.05,
+    fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
+  });
+  s.addText("What we would do differently", {
+    x: 7.07, y: 4.12, w: 5.5, h: 0.3,
+    fontFace: FONT, fontSize: 15, color: C.ink, margin: 0,
+  });
+  s.addText("Confirm the hostname before a screenshot, so a desktop install is not turned in as the server.\nInstall the login-history command on Ubuntu so the last three logins are not marked unavailable.\nRecord the git history after both names are authors.", {
+    x: 7.07, y: 4.48, w: 5.5, h: 2.05,
+    fontFace: FONT, fontSize: 14, color: C.muted, margin: 0,
   });
 
-  s.addNotes("Pedro Gonzales. About two minutes.\n\nSay: The objective was one reliable report. Three things made that harder than a list of commands.\n\nPoint at the first card. Say: The same job has a different name on each Linux. If we had written in only the Fedora names, the Ubuntu report would say those helpers were missing even when they were running. So the script tries the local names first and the other names second.\n\nPoint at the middle card. Say: We needed a processor percentage without installing an extra package. Estefan reads the counters the computer already keeps. Two samples, a quarter of a second apart. The bar uses the limits in the settings file. He can walk through that math if someone asks.\n\nPoint at the third card. Say: A missing tool must not stop the page. Before each section, the script checks that the command exists. If it does not, that section says unavailable and the next section starts. The settings file is a list of numbers, such as the point where memory use becomes a warning. The script reads those numbers. It does not run the file as a program, so a typo in the settings cannot turn into a command.\n\nThen the split, in plain words. Estefan built the part that describes the machine and showed it on Fedora. That is the name, the processor, the memory, the disks, the Fedora helper names, and slides 2 and 3. I built the part that describes activity and showed it on Ubuntu. That is which programs are busiest, the network, who is logged in, the error notes, the Ubuntu helper names, the five-second refresh, the saved report, and slides 4, 5, and this slide.\n\nPoint at the last line. Say: Grok helped on the backend. That is the script, these slides, and the packet. Grok is not presenting and does not have a git commit. Each of us should be able to answer a question about our own part.");
+  s.addNotes("Pedro Gonzales. About 90 seconds. If Pedro is not here, Estefan reads this.\n\nSay: One reliable report was harder than a list of commands. Three things got in the way.\n\nPoint at the first card. Say: The same job has a different name on each Linux. If we had written only the Fedora names, Ubuntu would say those helpers were missing even when they were running. So the script tries the local name first.\n\nPoint at the middle card. Say: We needed a processor percentage without installing an extra package. Two samples, a quarter of a second apart. Time spent waiting on the disk counts as idle. The color limits live in the settings file.\n\nPoint at the third card. Say: A missing tool must not stop the page. That section says unavailable, and the next section starts. The settings file is a list of numbers. The script reads those numbers. It does not run the file as a program.\n\nPoint at Who presents. Say: Estefan presents the machine itself, on Fedora: the name, the processor, the memory, the disks, and slides 2 and 3. I present activity, on Ubuntu: the busiest programs, the network, who is logged in, the error notes, the refresh, and slides 4, 5, and this slide. If Estefan is reading this because Pedro is absent, swap those two sentences. Grok helped on the backend, the script, these slides, and the packet. Grok is not presenting and is not a git author.\n\nPoint at What we would do differently. Say: Next time we would check the hostname before taking the picture, so a desktop install is not submitted as the server. We would install the login-history command on Ubuntu so those three lines appear. And we would take the git picture only after both names are authors.\n\nIf asked about the git picture in the packet: the author lines currently say Estefan Ramos. Pedro Gonzales is invited and has not committed yet. Do not say Grok wrote the commits.");
 }
 
 // Slide 7 — Close
@@ -412,7 +421,7 @@ function addCard(slide, x, y, w, h) {
     [C.ok, "8 sections"],
     [C.ok, "--watch"],
     [C.ok, "--log"],
-    [C.warn, "Thresholds"],
+    [C.ok, "Thresholds"],
     [C.ok, "Fedora"],
     [C.ok, "Ubuntu Server"],
   ];
@@ -434,12 +443,12 @@ function addCard(slide, x, y, w, h) {
     x: 0.5, y: 4.15, w: 12.3, h: 0.75,
     fontFace: FONT, fontSize: 16, color: C.muted, margin: 0,
   });
-  s.addText("Each person should be ready to answer a question about the section they presented.", {
-    x: 0.5, y: 5.2, w: 12.3, h: 0.7,
+  s.addText("Estefan Ramos — Fedora, processor, memory, and disks\nPedro Gonzales — Ubuntu, processes, network, logins, and the refresh", {
+    x: 0.5, y: 5.15, w: 12.3, h: 0.85,
     fontFace: FONT, fontSize: 16, color: C.ink, margin: 0,
   });
 
-  s.addNotes("Estefan or Pedro. About 45 seconds, then stop talking.\n\nSay: The objective, one more time, is one screen that answers whether this computer is healthy, on both class systems. We met it with eight sections, the same script on Fedora and on Ubuntu, colors for okay, warning, and critical, a live refresh every five seconds, and a saved copy of the report. If one command is missing, the rest of the report still appears.\n\nPoint at the link. Say: The work lives at this address. The files are the script, the settings, the written instructions, and this deck.\n\nStop. Leave two to three minutes for questions. Estefan answers questions about the processor, memory, disks, and the Fedora helper names. Pedro answers questions about the programs, the network, who is logged in, the error notes, the Ubuntu helper names, and the five-second refresh. The Fedora and Ubuntu screenshots still have to be taken on those virtual machines. The git-log picture has to be taken after Pedro's own commit is in the history.");
+  s.addNotes("Estefan or Pedro. About 40 seconds, then stop talking.\n\nSay: One more time, the objective is one screen that answers whether this computer is healthy, on both class systems. We met it with eight sections, the same script on Fedora and on Ubuntu, colors for okay, warning, and critical, a live refresh every five seconds, and a saved copy of the report. If one command is missing, the rest of the report still appears.\n\nPoint at the link. Say: The work is at this address. The files are the script, the settings, the written instructions, and this deck.\n\nPoint at the two names. Say: Questions about Fedora, the processor, memory, and disks come to me. Questions about Ubuntu, the programs, the network, who is logged in, and the five-second refresh come to Pedro.\n\nStop. Leave two to three minutes. Do not add that the screenshots still need to be taken.\n\nIf asked who answers for Grok: Grok helped build the materials and is not taking questions. Estefan or Pedro answers.");
 }
 
 pres.writeFile({ fileName: "C:/Users/eramo/Documents/bash-dashboard/Bash-Dashboard-Presentation.pptx" })
